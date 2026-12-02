@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Advent of Code
+# Session cookie used to download puzzle inputs. Never commit it.
+.aoc_session
+# Puzzle inputs. Advent of Code asks that they are not shared publicly.
+Python/data/day_*.txt

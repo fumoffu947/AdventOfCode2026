@@ -1,13 +1,14 @@
 from src import *
+from utils.input_downloader import DATA_DIR, download_input
 import time
 
 
 def find_open_file(day: int):
     if day < 1:
-        return open("data/example_data.txt", "r")
+        return open(DATA_DIR / "example_data.txt", "r")
     else:
-        file_path = "data/day_{}.txt".format(day)
-        return open(file_path, "r")
+        # Downloads the input from adventofcode.com the first time a day is run.
+        return open(download_input(day), "r")
 
 
 days_map = {
