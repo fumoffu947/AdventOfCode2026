@@ -21,7 +21,7 @@ def load_solver(day: int):
 
 if __name__ == "__main__":
 
-    days_to_run = []
+    days_to_run = [2]
     run_example = False
 
     for day in days_to_run:
