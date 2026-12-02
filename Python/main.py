@@ -1,6 +1,8 @@
-from src import *
-from utils.input_downloader import DATA_DIR, download_input
+import importlib
 import time
+
+from utils.day_module import ensure_day_module
+from utils.input_downloader import DATA_DIR, download_input
 
 
 def find_open_file(day: int):
@@ -11,8 +13,11 @@ def find_open_file(day: int):
         return open(download_input(day), "r")
 
 
-days_map = {
-}
+def load_solver(day: int):
+    # Creates src/<puzzle_title>.py from a template the first time a day is run.
+    module_name = ensure_day_module(day)
+    return importlib.import_module("src.{}".format(module_name)).solve
+
 
 if __name__ == "__main__":
 
@@ -20,7 +25,8 @@ if __name__ == "__main__":
     run_example = False
 
     for day in days_to_run:
+        solve = load_solver(day)
         t1 = time.time()
-        days_map[day](find_open_file(day if not run_example else -1))
+        solve(find_open_file(day if not run_example else -1))
         t2 = time.time()
         print("total time= {}".format(t2 - t1))

@@ -57,8 +57,20 @@ def download_input(day: int, year: int = YEAR, force: bool = False) -> Path:
     if path.exists() and not force:
         return path
 
+    data = fetch_page("https://adventofcode.com/{}/day/{}/input".format(year, day), day, year)
+
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    # newline="" keeps the input byte-for-byte as served (no CRLF conversion on Windows).
+    with open(path, "w", encoding="utf-8", newline="") as file:
+        file.write(data)
+    print("Downloaded input for day {} to {}".format(day, path))
+    return path
+
+
+def fetch_page(url: str, day: int, year: int = YEAR) -> str:
+    """Fetch a page from adventofcode.com with your session cookie and return its text."""
     request = urllib.request.Request(
-        "https://adventofcode.com/{}/day/{}/input".format(year, day),
+        url,
         headers={
             "Cookie": "session={}".format(_read_session()),
             "User-Agent": os.environ.get("AOC_USER_AGENT", DEFAULT_USER_AGENT),
@@ -66,7 +78,7 @@ def download_input(day: int, year: int = YEAR, force: bool = False) -> Path:
     )
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
-            data = response.read().decode("utf-8")
+            return response.read().decode("utf-8")
     except urllib.error.HTTPError as error:
         if error.code == 404:
             raise RuntimeError(
@@ -78,13 +90,6 @@ def download_input(day: int, year: int = YEAR, force: bool = False) -> Path:
                 "It has probably expired; copy a fresh one.".format(error.code)
             ) from error
         raise
-
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    # newline="" keeps the input byte-for-byte as served (no CRLF conversion on Windows).
-    with open(path, "w", encoding="utf-8", newline="") as file:
-        file.write(data)
-    print("Downloaded input for day {} to {}".format(day, path))
-    return path
 
 
 if __name__ == "__main__":
