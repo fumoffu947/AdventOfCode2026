@@ -10,6 +10,7 @@ This repository is where I unwrap them, one star at a time. ⭐
 ```
 Python/
 ├── main.py              # Runs the selected days and times each one
+├── requirements.txt     # Python packages (numpy, scipy)
 ├── utils/
 │   ├── day_module.py       # Creates each day's solution file from a template
 │   └── input_downloader.py # Downloads puzzle inputs from adventofcode.com
@@ -20,9 +21,19 @@ Python/
     └── day_N.txt        # Puzzle input for day N
 ```
 
+## Setup
+
+Uses Python 3.14 with numpy and scipy. From the `Python` folder, create the virtual environment and activate it:
+
+```powershell
+python -m venv venv
+venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
 ## Running
 
-From the `Python` folder:
+From the `Python` folder, with the virtual environment activated:
 
 ```sh
 python main.py
