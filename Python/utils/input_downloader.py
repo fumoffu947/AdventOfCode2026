@@ -24,10 +24,9 @@ PYTHON_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = PYTHON_DIR / "data"
 SESSION_FILE = PYTHON_DIR / ".aoc_session"
 
-# Advent of Code asks automated tools to identify themselves. Set the
-# environment variable AOC_USER_AGENT to add your own contact info,
-# for example "github.com/<you>/AdventOfCode2026 by <your email>".
-DEFAULT_USER_AGENT = "AdventOfCode2026 input downloader (Python urllib)"
+# Advent of Code asks automated tools to identify themselves with contact
+# info in the User-Agent header. Set AOC_USER_AGENT to override this.
+DEFAULT_USER_AGENT = "github.com/fumoffu947/AdventOfCode2026 input downloader (Python urllib)"
 
 
 def input_path(day: int) -> Path:
